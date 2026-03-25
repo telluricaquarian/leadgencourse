@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lead Generation Mastery — Full Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: #222;
+    --accent: #f5c518;
+    --accent2: #ff4d00;
+    --text: #f0ede6;
+    --muted: #888;
+    --green: #00e87a;
+    --radius: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  .logo span { color: var(--text); }
+
+  .progress-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .progress-bar-mini {
+    width: 140px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-mini-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    padding: 24px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .sidebar-section {
+    margin-bottom: 8px;
+  }
+
+  .sidebar-module-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 20px 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-module-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .sidebar-item:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .sidebar-item.active {
+    border-left-color: var(--accent);
+    color: var(--accent);
+    background: rgba(245, 197, 24, 0.05);
+    font-weight: 500;
+  }
+
+  .sidebar-item.completed {
+    color: var(--green);
+  }
+
+  .sidebar-item.completed .step-icon { color: var(--green); }
+
+  .step-icon {
+    font-size: 15px;
+    width: 18px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--border);
+    width: 18px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    padding: 48px 64px;
+    max-width: 820px;
+  }
+
+  /* MODULE TAG */
+  .module-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245, 197, 24, 0.1);
+    border: 1px solid rgba(245, 197, 24, 0.2);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* LESSON TITLE */
+  .lesson-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .lesson-title span { color: var(--accent); }
+
+  .lesson-subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* BIG INSIGHT CALLOUT */
+  .big-insight {
+    background: linear-gradient(135deg, rgba(245,197,24,0.08) 0%, rgba(255,77,0,0.05) 100%);
+    border: 1px solid rgba(245, 197, 24, 0.25);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .big-insight .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* SECTION HEADING */
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-top: 44px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2 .icon { font-size: 20px; }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 24px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p { margin-bottom: 14px; color: #ccc; }
+
+  /* ACTION CARD */
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .action-card:hover { border-color: #333; }
+
+  .action-card .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--border);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+  }
+
+  .action-card .card-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .action-card p { margin-bottom: 0; font-size: 13px; }
+
+  .action-card.highlight {
+    border-color: rgba(245,197,24,0.3);
+    background: rgba(245,197,24,0.04);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li:hover { color: var(--text); }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .check-box.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: #000;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+
+  .formula-box .formula-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .formula-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .formula-row .fstep {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .formula-row .arrow { color: var(--accent); }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-card .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 28px;
+    font-size: 13px;
+  }
+
+  .compare-table th {
+    background: var(--surface2);
+    padding: 10px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #ccc;
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .compare-table .bad { color: #ff5555; }
+  .compare-table .good { color: var(--green); }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(255,77,0,0.07);
+    border: 1px solid rgba(255,77,0,0.25);
+    border-left: 4px solid var(--accent2);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #ccc;
+  }
+
+  .warning-box .wlabel {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* SUCCESS BOX */
+  .success-box {
+    background: rgba(0,232,122,0.05);
+    border: 1px solid rgba(0,232,122,0.2);
+    border-left: 4px solid var(--green);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #ccc;
+  }
+
+  .success-box .slabel {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* NAV BUTTONS */
+  .lesson-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #ffd23f; }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { border-color: #444; }
+
+  .btn-complete {
+    background: var(--green);
+    color: #000;
+    margin-left: auto;
+  }
+
+  .btn-complete:hover { background: #00ff88; }
+
+  /* HIDDEN LESSONS */
+  .lesson { display: none; }
+  .lesson.active { display: block; }
+
+  /* TOOL CARD */
+  .tool-card {
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .tool-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 44px;
+    text-align: center;
+  }
+
+  .tool-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .tool-desc { font-size: 12px; color: var(--muted); }
+  .tool-purpose { font-size: 12px; color: #ccc; margin-top: 4px; }
+
+  /* COPY FORMULA */
+  .copy-formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .copy-formula .cf-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .copy-formula .cf-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+
+  .copy-formula .cf-badge {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .copy-formula .cf-text { color: #ccc; line-height: 1.5; }
+  .copy-formula .cf-example { color: var(--accent); font-style: italic; font-size: 12px; margin-top: 4px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    main { padding: 32px 24px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .lesson-title { font-size: 38px; }
+  }
+
+  /* INTRO OVERLAY */
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    animation: fadeOut 0.5s 0.3s forwards;
+    animation-play-state: paused;
+  }
+
+  .intro-overlay.hidden { display: none; }
+
+  .intro-overlay h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .intro-overlay h1 span { color: var(--accent); }
+
+  .intro-overlay p { color: var(--muted); max-width: 400px; margin-bottom: 32px; }
+
+  .start-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 16px 48px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .start-btn:hover { background: #ffd23f; transform: translateY(-2px); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.2);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro-overlay" id="introOverlay">
+  <div class="pill">🚀 COURSE LOADING</div>
+  <h1>AI LEAD GEN<br><span>MASTERY</span></h1>
+  <p>A complete system for generating leads and clients on autopilot — traffic, capture, AI appointment setting, and custom systems.</p>
+  <button class="start-btn" onclick="startCourse()">START THE COURSE →</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">AI LEAD<span>GEN</span></div>
+  <div class="progress-header">
+    <div class="progress-bar-mini">
+      <div class="progress-bar-mini-fill" id="headerProgress"></div>
+    </div>
+    <span id="progressText">0 / 12 complete</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-module-label">Module 1 — Foundation</div>
+      <div class="sidebar-item active" onclick="goTo(0)" id="nav0"><span class="step-num">01</span> The Full System Overview</div>
+      <div class="sidebar-item" onclick="goTo(1)" id="nav1"><span class="step-num">02</span> Why Meta Ads First</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-module-label">Module 2 — Traffic</div>
+      <div class="sidebar-item" onclick="goTo(2)" id="nav2"><span class="step-num">03</span> Building the Perfect Offer</div>
+      <div class="sidebar-item" onclick="goTo(3)" id="nav3"><span class="step-num">04</span> Writing Ad Copy That Converts</div>
+      <div class="sidebar-item" onclick="goTo(4)" id="nav4"><span class="step-num">05</span> Ad Creative Strategy</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-module-label">Module 3 — Lead Capture</div>
+      <div class="sidebar-item" onclick="goTo(5)" id="nav5"><span class="step-num">06</span> CRM & Go High Level Setup</div>
+      <div class="sidebar-item" onclick="goTo(6)" id="nav6"><span class="step-num">07</span> Lead Forms vs Landing Pages</div>
+      <div class="sidebar-item" onclick="goTo(7)" id="nav7"><span class="step-num">08</span> The 2-Page Funnel Blueprint</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-module-label">Module 4 — AI Systems</div>
+      <div class="sidebar-item" onclick="goTo(8)" id="nav8"><span class="step-num">09</span> AI Appointment Setting</div>
+      <div class="sidebar-item" onclick="goTo(9)" id="nav9"><span class="step-num">10</span> Custom AI Systems for Clients</div>
+      <div class="sidebar-item" onclick="goTo(10)" id="nav10"><span class="step-num">11</span> Agency Valuation & Exit Strategy</div>
+      <div class="sidebar-item" onclick="goTo(11)" id="nav11"><span class="step-num">12</span> The Future of AI Lead Gen</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- LESSON 0: Overview -->
+    <div class="lesson active" id="lesson0">
+      <div class="module-tag">📡 Module 1 · Foundation</div>
+      <h1 class="lesson-title">THE FULL <span>SYSTEM</span> OVERVIEW</h1>
+      <p class="lesson-subtitle">Before a single ad goes live, you need to understand the machine you're building. This is the entire framework in one place.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Core Truth</span>
+        Money requires customers. Customers require leads. Leads require traffic. Your job as an AI lead gen agency is to own every single step of this chain for your clients.
+      </div>
+
+      <h2><span class="icon">⚙️</span> The 4 Core Components</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">01</div>
+        <div class="card-title">🚦 Traffic</div>
+        <p>Drive potential customers into your lead generation mechanism. Generate raw attention and interest for your client's product or service.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">02</div>
+        <div class="card-title">📋 Lead Generation</div>
+        <p>Turn that traffic into actual leads. Store, track, and manage every lead so no one escapes without making a decision.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">03</div>
+        <div class="card-title">🤖 AI Appointment Setting</div>
+        <p>Automatically qualify and book leads into your client's calendar — 24/7 with zero human involvement. Respond within 60 seconds of opt-in.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">04</div>
+        <div class="card-title">🧠 Custom AI Systems</div>
+        <p>Build bespoke AI solutions for your clients' industry problems. This is where you become irreplaceable and dramatically increase your exit value.</p>
+      </div>
+
+      <h2><span class="icon">📊</span> The Numbers That Matter</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val">3X</div>
+          <div class="stat-label">AI vs human conversion rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">60s</div>
+          <div class="stat-label">AI response time to new leads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">20×</div>
+          <div class="stat-label">conversion boost with &lt;10min response</div>
+        </div>
+      </div>
+
+      <h2><span class="icon">✅</span> Module Checklist</h2>
+      <ul class="checklist" id="cl0">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Understand the 4-component system (Traffic → Lead Gen → AI Appt → Custom AI)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Know WHY each component feeds the next</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Have clarity on what your agency is actually selling: results, not services</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 1: Why Meta Ads -->
+    <div class="lesson" id="lesson1">
+      <div class="module-tag">📡 Module 1 · Foundation</div>
+      <h1 class="lesson-title">WHY <span>META ADS</span> FIRST</h1>
+      <p class="lesson-subtitle">There are dozens of traffic sources. Here's why Meta Ads is the only one beginners should focus on.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Rule</span>
+        If you don't already have proven experience driving traffic through another channel, start with Meta Ads every single time. Fastest ROI for clients, easiest to learn, best targeting available.
+      </div>
+
+      <h2><span class="icon">🌐</span> All Traffic Sources (for reference)</h2>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Type</th><th>Examples</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Organic</td><td>YouTube, Instagram, TikTok, LinkedIn</td><td>Long-term brand building</td></tr>
+          <tr><td>SEO / AEO</td><td>Google, ChatGPT, Claude rankings</td><td>Growing opportunity — AEO is early</td></tr>
+          <tr><td>Cold Outreach</td><td>Cold email, cold DMs, cold calling</td><td>Direct prospecting</td></tr>
+          <tr><td>Paid — <strong style="color:var(--accent)">START HERE</strong></td><td><strong>Meta Ads (Facebook + Instagram)</strong></td><td>Fastest leads, easiest to learn</td></tr>
+          <tr><td>Paid — Advanced</td><td>Google Ads, YouTube Ads, LinkedIn Ads</td><td>After Meta is mastered</td></tr>
+        </tbody>
+      </table>
+
+      <h2><span class="icon">🎯</span> 3 Reasons Meta Wins for Beginners</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">1</div>
+        <div class="card-title">Easiest to Learn</div>
+        <p>The platform is designed for anyone to use. You don't need years of media buying experience to get your first client results.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">2</div>
+        <div class="card-title">Fastest ROI for Clients</div>
+        <p>Leads can start coming in within 24–48 hours of launch. Fast results = happy clients = long-term retention.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">3</div>
+        <div class="card-title">Unmatched Targeting</div>
+        <p>Dial in exactly who sees your ads based on behavior, interests, and demographics. No other platform at this price point comes close.</p>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">💡 Future Opportunity</span>
+        <strong>AEO (Answer Engine Optimization)</strong> — optimizing your clients to rank on ChatGPT, Claude, and Gemini — is at its infancy right now. This will be a massive service category in the next 2–3 years. File it away.
+      </div>
+
+      <h2><span class="icon">✅</span> Module Checklist</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Commit to Meta Ads as your primary traffic source (until you have proven skill elsewhere)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Create a Meta Business Manager account</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Explore the Facebook Ads Library at library.facebook.com</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 2: The Offer -->
+    <div class="lesson" id="lesson2">
+      <div class="module-tag">🚦 Module 2 · Traffic</div>
+      <h1 class="lesson-title">BUILDING THE <span>PERFECT OFFER</span></h1>
+      <p class="lesson-subtitle">The offer is the most important element of your entire ad. A bad offer can't be saved by great creative or copy. A great offer makes everything else easier.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Core Truth</span>
+        The offer is the hook. It's what you're giving prospects in exchange for their information — the thing that makes them say "yes, I want that right now." Without a magnetic offer, your campaign is dead before it starts.
+      </div>
+
+      <h2><span class="icon">📐</span> What Makes a Good Offer</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> <strong>Simple and clear</strong> — zero confusion. Anyone should understand it immediately.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> <strong>Feeds a deep pain or desire</strong> — it must hit an emotional trigger for the audience.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> <strong>Low friction</strong> — easy to say yes to. No complex commitment required up front.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> <strong>One offer only</strong> — never promote multiple things in one ad. One ad, one objective.</li>
+      </ul>
+
+      <h2><span class="icon">🔍</span> How to Find a Winning Offer (Without Guessing)</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">1</div>
+        <div class="card-title">Ask Your Client First</div>
+        <p>What offers have they run in the past that worked? Newspaper, radio, flyers — doesn't matter. Real results exist somewhere. Find them and use them.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">2</div>
+        <div class="card-title">Use the Facebook Ad Library</div>
+        <p>Search competitors in the same niche. Look for ads that have been running for 2+ months or have the highest impressions — those indicate working, proven ads. Find patterns across 2–3 competitors.</p>
+      </div>
+
+      <div class="warning-box">
+        <span class="wlabel">⚠️ Common Mistake</span>
+        Don't try to invent a brand new offer the market has never seen. Copy what's already working, adapt it for your client, and beat it through better execution. The market tells you what it wants — listen to it.
+      </div>
+
+      <h2><span class="icon">💡</span> Offer Examples by Niche</h2>
+      <div class="formula-box">
+        <div class="formula-label">Real-World Offer Examples</div>
+        <div class="formula-row"><div class="fstep">🏋</div> Gym → 10-day free trial</div>
+        <div class="formula-row"><div class="fstep">🏠</div> Real Estate → Free property valuation</div>
+        <div class="formula-row"><div class="fstep">🦷</div> Dentist → Free teeth whitening consultation</div>
+        <div class="formula-row"><div class="fstep">🏗️</div> Kitchen → Free kitchen remodel consultation</div>
+        <div class="formula-row"><div class="fstep">🤖</div> Agency → Free AI appointment setter demo</div>
+      </div>
+
+      <h2><span class="icon">✅</span> Your Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Research 2–3 competitors of your client in the Facebook Ad Library</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Write down recurring offer patterns you see</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Ask client what offers have worked historically</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Finalise ONE single offer for the campaign</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 3: Ad Copy -->
+    <div class="lesson" id="lesson3">
+      <div class="module-tag">🚦 Module 2 · Traffic</div>
+      <h1 class="lesson-title">WRITING AD COPY <span>THAT CONVERTS</span></h1>
+      <p class="lesson-subtitle">Copy is what stops the scroll and moves people to take action. Write it backwards — from the action you want them to take.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Copywriting Rule</span>
+        Ad copy is NOT designed to explain everything. It's designed to create just enough curiosity that people have to click to get their questions answered. Stay beautifully vague.
+      </div>
+
+      <h2><span class="icon">🔄</span> Write Copy Backwards (Bottom to Top)</h2>
+      <p>Most people write from top to bottom. That's wrong. Start with the desired action and reverse-engineer everything from there.</p>
+
+      <div class="copy-formula">
+        <div class="cf-label">The Backwards Copy Formula</div>
+
+        <div class="cf-step">
+          <div class="cf-badge">STEP 1</div>
+          <div>
+            <div class="cf-text"><strong>Call to Action Button</strong> — Choose a preset (Learn More, Book Now, Sign Up, Get Quote). Pick the one that matches your offer. Don't overthink it.</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">STEP 2</div>
+          <div>
+            <div class="cf-text"><strong>Headline (5–7 words)</strong> — State your offer. Concise and crystal clear. Add multiple variants for Meta to A/B test automatically.</div>
+            <div class="cf-example">e.g. "Book Your Free Property Valuation" / "Get 10 Qualified Leads This Week"</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">STEP 3</div>
+          <div>
+            <div class="cf-text"><strong>Description</strong> — Choose ONE of: Scarcity (only 5 spots left), Risk Reversal (money-back guarantee), or Proof (rated 5 stars by 200+ clients).</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">STEP 4</div>
+          <div>
+            <div class="cf-text"><strong>Primary Text</strong> — The four-part formula below. Keep it SHORT — maximum a few sentences per section.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="icon">📝</span> The 4-Part Primary Text Formula</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">1</div>
+        <div class="card-title">Attention Hook — Call Out the Target Market</div>
+        <p>First line only. Only the right people should read further. Name them specifically so everyone else scrolls past.</p>
+        <p style="color:var(--accent); font-size:13px; margin-top:8px;font-style:italic">"Real estate agents in London — are you tired of leads ghosting you after they opt in?"</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">2</div>
+        <div class="card-title">Offer Statement — What They're Getting</div>
+        <p>State clearly what they receive. Make it sound valuable but keep it simple. Don't bury the offer in vague language.</p>
+        <p style="color:var(--accent); font-size:13px; margin-top:8px;font-style:italic">"Get a free AI appointment setter demo that books 10+ appointments per week."</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">3</div>
+        <div class="card-title">Why Us — USP in 1–3 Bullet Points</div>
+        <p>One unique reason or three quick bullets. 8+ years in business. 500+ clients served. 30-day guarantee.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">4</div>
+        <div class="card-title">Call to Action — Direct Instruction</div>
+        <p>Tell them exactly what to do. No ambiguity.</p>
+        <p style="color:var(--accent); font-size:13px; margin-top:8px;font-style:italic">"Click below to claim your free consultation."</p>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">💡 AI Hack</span>
+        Once you have this formula down, paste it into Claude with your client's niche details and ask it to write ad scripts using this structure. Claude is the best model for copywriting — use it. Don't write from scratch.
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Write 3 headline variants (5–7 words each) for your client's offer</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Choose your description angle: Scarcity, Risk Reversal, or Proof</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Write primary text using the 4-part formula</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Paste the formula into Claude and generate 3 copy variations to test</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 4: Creative -->
+    <div class="lesson" id="lesson4">
+      <div class="module-tag">🚦 Module 2 · Traffic</div>
+      <h1 class="lesson-title">AD CREATIVE <span>STRATEGY</span></h1>
+      <p class="lesson-subtitle">The visual component of your ad. A great creative amplifies a great offer. A great creative cannot save a bad offer.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Creative Rule</span>
+        After testing thousands of creatives, the simplest ones perform best. They exist for one purpose: to make someone take an action. Not to win design awards.
+      </div>
+
+      <h2><span class="icon">✅</span> What Makes a Good Creative</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> The offer is obvious within 1–2 seconds of viewing</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Looks professional enough to be trusted (reflects quality of the service)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Pushes the viewer toward one desired action</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Works across mobile, desktop, and different crop ratios</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Easy to create multiple variations for testing</li>
+      </ul>
+
+      <h2><span class="icon">🎬</span> Two Types of Creative</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">📷</div>
+        <div class="card-title">Static Images</div>
+        <p>Fastest to create. Minimal text, clear offer, product/service image that is a visual extension of the copy. Start here. Launch at minimum 3 per campaign, ideally 6–9.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">🎥</div>
+        <div class="card-title">Video Ads</div>
+        <p>Higher engagement when done well. Use the straight-sell video script structure. Always write a script for your client — don't let them wing it on camera.</p>
+      </div>
+
+      <h2><span class="icon">🛠️</span> Tools to Create Ads</h2>
+
+      <div class="tool-card">
+        <div class="tool-icon">🎨</div>
+        <div>
+          <div class="tool-name">Canva</div>
+          <div class="tool-desc">For static images. Hundreds of Meta ad templates built in.</div>
+          <div class="tool-purpose">Keep text minimal. Image should be a visual extension of the copy.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <div>
+          <div class="tool-name">Higgsfield</div>
+          <div class="tool-desc">AI image + video generation tool. Use it as a starting point, not the final product.</div>
+          <div class="tool-purpose">Upload brand packs so all outputs are brand-consistent. Always review and iterate — never use the first AI output blind.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">📱</div>
+        <div>
+          <div class="tool-name">Teleprompter App</div>
+          <div class="tool-desc">iPhone/Android app for filming selfie videos with a script on screen.</div>
+          <div class="tool-purpose">Always write a script for clients. Makes recording faster and more professional.</div>
+        </div>
+      </div>
+
+      <h2><span class="icon">🎙️</span> Straight-Sell Video Script Formula</h2>
+
+      <div class="copy-formula">
+        <div class="cf-label">4-Part Video Script Structure</div>
+
+        <div class="cf-step">
+          <div class="cf-badge">HOOK</div>
+          <div>
+            <div class="cf-text">Bold claim or question. Call out the target audience and their pain. Promise a solution.</div>
+            <div class="cf-example">"Real estate agents — are you tired of leads ghosting you after they opt in?"</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">PROBLEM</div>
+          <div>
+            <div class="cf-text">20–30 seconds. Agitate the pain. Show the cost of NOT solving it. Create urgency.</div>
+            <div class="cf-example">"Every lead you don't follow up with in 5 minutes goes cold. Your competitors are responding faster — and you're losing deals you should be winning."</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">SOLUTION</div>
+          <div>
+            <div class="cf-text">Introduce the offer. Highlight specific benefits. Add social proof (case studies, testimonials).</div>
+            <div class="cf-example">"Our AI system responds in under 60 seconds, 24/7. It qualifies, answers questions, books appointments — while you sleep. We've helped 200+ agents double their appointments."</div>
+          </div>
+        </div>
+
+        <div class="cf-step">
+          <div class="cf-badge">CTA</div>
+          <div>
+            <div class="cf-text">Present the offer. Create genuine scarcity. Reiterate the main benefit. Tell them exactly what to do.</div>
+            <div class="cf-example">"Book your free demo this week — only 10 slots available. Click below to claim yours."</div>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Create 3 static image variations in Canva for your first campaign</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Write a video script using the 4-part structure above</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Preview all ad formats in Meta Ads Manager before launching</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Never launch with only 1 creative — minimum 3</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 5: CRM -->
+    <div class="lesson" id="lesson5">
+      <div class="module-tag">📋 Module 3 · Lead Capture</div>
+      <h1 class="lesson-title">CRM & GO HIGH LEVEL <span>SETUP</span></h1>
+      <p class="lesson-subtitle">Once traffic arrives and someone raises their hand, you need a system to catch them, track them, and follow up relentlessly.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Core Truth</span>
+        A CRM is the brain of your lead generation operation. Without it, leads fall through the cracks. With it, you have a systematic machine that tracks every single person through the buyer journey.
+      </div>
+
+      <h2><span class="icon">🗄️</span> What a CRM Does</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Stores all lead information in one place</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Tracks where each lead is in the sales pipeline</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Automates follow-up via SMS, email, and WhatsApp</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Integrates with your AI appointment setter</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Gives you a live view of your pipeline at all times</li>
+      </ul>
+
+      <h2><span class="icon">⭐</span> The Recommended CRM: Go High Level</h2>
+
+      <div class="action-card highlight">
+        <div class="card-title">Why Go High Level?</div>
+        <p>It's the industry standard for agencies. All-in-one: landing pages, forms, calendars, pipelines, automation, SMS, email, WhatsApp — all in one place. Replaces 10+ separate tools. Used by thousands of agencies generating millions in revenue.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">🏗️</div>
+        <div>
+          <div class="tool-name">Go High Level — What It Handles</div>
+          <div class="tool-purpose">Landing page builder · Lead forms · Calendar booking · Sales pipeline tracking · SMS automation · Email sequences · WhatsApp messaging · CRM database · Reporting dashboard</div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">📌 Action</span>
+        Sign up for a Go High Level free trial (30 days). Watch a full setup tutorial before trying to onboard your first client. Get familiar with the pipeline view and automation builder — these are the two most important sections.
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Sign up for Go High Level free trial</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Watch the full GHL setup tutorial</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Create your first pipeline with stages: New Lead → Contacted → Qualified → Booked → Won/Lost</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Connect your Meta ad account to GHL</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 6: Lead Forms vs Landing Pages -->
+    <div class="lesson" id="lesson6">
+      <div class="module-tag">📋 Module 3 · Lead Capture</div>
+      <h1 class="lesson-title">LEAD FORMS VS <span>LANDING PAGES</span></h1>
+      <p class="lesson-subtitle">How you capture leads matters. Choose the wrong method and you'll either get zero leads or a flood of garbage leads.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Decision Rule</span>
+        Start with Facebook Lead Forms. Move to landing page funnels as you gain experience and work with higher-ticket clients. Don't overcomplicate the start.
+      </div>
+
+      <h2><span class="icon">⚡</span> Option 1: Facebook Lead Forms</h2>
+      <p>A built-in Meta feature. Opens inside Facebook/Instagram. Information is auto-populated — frictionless for the user.</p>
+
+      <div class="action-card highlight">
+        <div class="card-title">When to Use Lead Forms</div>
+        <p>You're just starting out. The client's service works for 80% of markets. You need quick wins fast. Average deal value is under ~$500.</p>
+      </div>
+
+      <div class="warning-box">
+        <span class="wlabel">⚠️ Critical Setting</span>
+        Always add 2–3 qualifying questions to your lead form. Because data is auto-populated, people click carelessly. Qualifying questions filter out bad leads AND signal to Meta's algorithm to find more qualified people. Better front-end quality = better algorithm quality throughout the entire campaign.
+      </div>
+
+      <h2><span class="icon">🏗️</span> Option 2: Landing Page Funnels</h2>
+      <p>A custom-built page hosted on Go High Level. The prospect clicks the ad → lands on your page → fills in a form.</p>
+
+      <div class="action-card">
+        <div class="card-title">When to Use Landing Pages</div>
+        <p>You're more established. Higher-ticket services ($500+). Trust-critical industries (legal, medical, financial). When you need more control over messaging, design, and qualification.</p>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>Factor</th><th>Lead Form</th><th>Landing Page</th></tr></thead>
+        <tbody>
+          <tr><td>Setup time</td><td class="good">Minutes</td><td class="bad">Hours to days</td></tr>
+          <tr><td>Friction for user</td><td class="good">Minimal (auto-fill)</td><td>Moderate</td></tr>
+          <tr><td>Trust building</td><td class="bad">Low</td><td class="good">High (video, testimonials)</td></tr>
+          <tr><td>Design control</td><td class="bad">None</td><td class="good">Full</td></tr>
+          <tr><td>Best for</td><td>Beginners, fast wins</td><td class="good">Premium services, long-term</td></tr>
+        </tbody>
+      </table>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Decide which method fits your current client and experience level</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> If using a lead form: add 2–3 qualifying questions</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> If using a landing page: build it in Go High Level and ensure message alignment with the ad</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Connect form/page to GHL pipeline so leads appear automatically</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 7: 2-Page Funnel -->
+    <div class="lesson" id="lesson7">
+      <div class="module-tag">📋 Module 3 · Lead Capture</div>
+      <h1 class="lesson-title">THE 2-PAGE FUNNEL <span>BLUEPRINT</span></h1>
+      <p class="lesson-subtitle">After testing hundreds of funnels, the simplest format converts best. Two pages. That's it. Here's exactly how to build them.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Funnel Law</span>
+        There must be zero disconnect between what the person saw in the ad and what they see on the landing page. Any mismatch and they're gone. Congruence through the entire journey is non-negotiable.
+      </div>
+
+      <h2><span class="icon">📄</span> Page 1: The Opt-In Page</h2>
+
+      <div class="action-card highlight">
+        <div class="card-num">A</div>
+        <div class="card-title">Section 1 — The Hero Section</div>
+        <p>Headline (offer statement), sub-headline (who it's for + what they get), and one CTA button. The copy must directly match the ad that sent them here. Pre-headline calls out the target audience.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">B</div>
+        <div class="card-title">Section 2 — Why We're Different</div>
+        <p>3–5 bullet points max. What separates your client from every other option. Affirm that choosing this client is the logical, obvious decision. Include a CTA button at the end of this section too.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">C</div>
+        <div class="card-title">Section 3 — Proof</div>
+        <p>Testimonials, case studies, star ratings, years in business. Relevant to the specific offer. Back up every promise with evidence.</p>
+        <p style="color:var(--accent); font-size:13px; margin-top:8px;"><strong>Remember:</strong> Proof over promise. Don't just claim something bold — show you've done it for others.</p>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">When CTA Is Clicked</div>
+        <div class="formula-row"><div class="fstep">→</div> Short form appears (popup or embedded)</div>
+        <div class="formula-row"><div class="fstep">→</div> Collects: Name, Email, Phone + 1–2 qualifying questions</div>
+        <div class="formula-row"><div class="fstep">→</div> Sends data to GHL CRM automatically</div>
+        <div class="formula-row"><div class="fstep">→</div> Adds lead to pipeline + triggers AI appointment setter</div>
+      </div>
+
+      <h2><span class="icon">📄</span> Page 2: The Thank You Page</h2>
+      <div class="action-card">
+        <div class="card-title">Thank You Page — 3 Jobs</div>
+        <p>1. Confirm the submission ("You're in!")<br>2. Set expectations for next steps ("We'll text you in 5 minutes to book your consultation")<br>3. Keep the experience warm and professional</p>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">✅ Key Principle</span>
+        Every single section of the opt-in page should have its own CTA button. Don't make people scroll back to the top to take action — meet them where they are.
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Build opt-in page in Go High Level: Hero → Why Different → Proof</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Ensure ad copy and landing page headline are congruent (same message, same offer)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Add form with qualifying questions (connected to GHL CRM)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Build thank you page that sets expectations for next contact</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Test the full flow end-to-end before going live</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 8: AI Appointment Setting -->
+    <div class="lesson" id="lesson8">
+      <div class="module-tag">🤖 Module 4 · AI Systems</div>
+      <h1 class="lesson-title">AI APPOINTMENT <span>SETTING</span></h1>
+      <p class="lesson-subtitle">This is what separates an AI lead gen agency from an old-school marketing agency. Leads automatically become booked appointments — zero human involvement required.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Shift</span>
+        Human appointment setters: $2,000–$5,000/month per person, 10–30 min response times, business hours only, inconsistent, get sick. AI appointment setting: under $100/month, responds in under 60 seconds, 24/7/365, never has a bad day, follows the script perfectly, scales to any volume.
+      </div>
+
+      <h2><span class="icon">📊</span> The Numbers</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val">3X</div>
+          <div class="stat-label">AI vs human conversion rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">60s</div>
+          <div class="stat-label">Max response time to new lead</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">20X</div>
+          <div class="stat-label">More likely to convert if contacted in &lt;10 min</div>
+        </div>
+      </div>
+
+      <h2><span class="icon">⚙️</span> How AI Appointment Setting Works</h2>
+
+      <div class="formula-box">
+        <div class="formula-label">The Automated Flow</div>
+        <div class="formula-row"><div class="fstep">1</div> Lead opts in → immediately sent to CRM</div>
+        <div class="formula-row"><div class="fstep">2</div> AI contacts lead via SMS or WhatsApp within 60 seconds</div>
+        <div class="formula-row"><div class="fstep">3</div> AI has a human-like qualifying conversation</div>
+        <div class="formula-row"><div class="fstep">4</div> AI checks client's calendar availability</div>
+        <div class="formula-row"><div class="fstep">5</div><span>AI sends time slot options and books the appointment</span></div>
+        <div class="formula-row"><div class="fstep">6</div> Booked appointment appears in client's calendar. Done.</div>
+      </div>
+
+      <h2><span class="icon">🛠️</span> The Tool: Apointwise</h2>
+
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <div>
+          <div class="tool-name">Apointwise</div>
+          <div class="tool-desc">AI appointment setting software. Integrates with Go High Level and other CRMs.</div>
+          <div class="tool-purpose">
+            Handles: SMS + WhatsApp outreach · Human-like qualification conversations · Objection handling · Calendar availability checks · Automatic booking · Self-learning over time (gets better the longer you use it with a client)
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="icon">⚠️</span> Setup Quality = Results Quality</h2>
+
+      <div class="warning-box">
+        <span class="wlabel">⚠️ Don't Skip This</span>
+        The quality of your AI agent is directly proportional to the effort you put into setting it up. Treat it like a human hire — give it context, product knowledge, objection scripts, and clear goals. The difference between a 30% and 80% booking rate is the quality of the agent's setup.
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">💡 Setup Hack</span>
+        Use the Co-Pilot feature in Apointwise — enter your client's website URL, tell it what you want it to achieve, and it will build the initial AI agent for you. Then refine from there.
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Sign up for Apointwise and connect to Go High Level</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Use Co-Pilot to generate first agent from client's website</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Add full product/service knowledge, FAQs, and objection handling</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Set up WhatsApp as primary contact channel (higher conversion)</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Test the agent with a dummy lead before going live</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Review conversations weekly and improve agent context over time</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 9: Custom AI Systems -->
+    <div class="lesson" id="lesson9">
+      <div class="module-tag">🤖 Module 4 · AI Systems</div>
+      <h1 class="lesson-title">CUSTOM AI SYSTEMS <span>FOR CLIENTS</span></h1>
+      <p class="lesson-subtitle">This is where good agencies become great agencies. Build proprietary systems that make you impossible to replace and dramatically increase your agency's value.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 Not For Beginners</span>
+        Only pursue this after working with multiple clients in the same niche for 2–3 months. You need deep industry knowledge before you can identify the right problems to solve.
+      </div>
+
+      <h2><span class="icon">🔍</span> How to Identify Systems to Build</h2>
+
+      <div class="action-card">
+        <div class="card-title">Questions to Ask Every Month</div>
+        <p>What tasks take too much time? What processes are inefficient? What data do they wish they had? What mistakes happen repeatedly? What are they currently paying someone else to do?</p>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">💡 Pro Habit</span>
+        Schedule a monthly call with each client — not to sell, just to understand their business and talk about AI. Over time, the real problems surface. That's when you build.
+      </div>
+
+      <h2><span class="icon">🦷</span> Real-World Example: Dentology AI</h2>
+      <p>One agency owner niched exclusively into dentistry. After working with 20–30 dental practices, he noticed the same pattern: they had no visibility into which marketing channels were actually converting into patients.</p>
+
+      <div class="action-card highlight">
+        <div class="card-title">What He Built: A Custom Data Tracking System</div>
+        <p>Tracks all marketing KPIs in one dashboard. Shows which channels generate actual patients (not just leads) — and the most valuable patients. Displays conversion rates by treatment type. Monitors patient lifetime value. Uses AI to analyze every conversation across thousands of leads monthly.</p>
+        <p style="color:var(--accent); font-size:13px; margin-top:8px;">Result: 150K+/month in revenue in under 2 years. No development experience required — used Claude Code and Replit to build it.</p>
+      </div>
+
+      <h2><span class="icon">🛠️</span> Tools to Build Custom Systems</h2>
+
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <div>
+          <div class="tool-name">Claude Code</div>
+          <div class="tool-purpose">Build custom dashboards, data systems, and AI agents without traditional development experience. Describe what you want and iterate.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">⚡</div>
+        <div>
+          <div class="tool-name">Replit</div>
+          <div class="tool-purpose">Build and deploy web applications. Combine with AI coding tools to go from idea to live system without being a developer.</div>
+        </div>
+      </div>
+
+      <h2><span class="icon">✅</span> The Roadmap</h2>
+
+      <div class="formula-box">
+        <div class="formula-label">Custom System Development Path</div>
+        <div class="formula-row"><div class="fstep">1</div> Get first 2–3 clients and deliver core service</div>
+        <div class="formula-row"><div class="fstep">2</div> Niche down: work exclusively in one industry</div>
+        <div class="formula-row"><div class="fstep">3</div> Identify repeating problems across 3+ clients in that niche</div>
+        <div class="formula-row"><div class="fstep">4</div> Build one system that solves the most common problem</div>
+        <div class="formula-row"><div class="fstep">5</div> Deploy it across all clients → creates a competitive moat</div>
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Choose one niche and commit to it (not "I'll work with anyone")</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Schedule monthly strategy calls with clients to surface real problems</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Document patterns you see across clients in the same industry</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> When the problem is validated (3+ clients have it), start building the solution</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 10: Exit Value -->
+    <div class="lesson" id="lesson10">
+      <div class="module-tag">🤖 Module 4 · AI Systems</div>
+      <h1 class="lesson-title">AGENCY VALUATION & <span>EXIT STRATEGY</span></h1>
+      <p class="lesson-subtitle">You might not be thinking about selling today. But understanding exit value shapes every decision you make about how to build.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Insight</span>
+        Traditional agencies exit at 3–5× profit. Tech-enabled agencies — those with proprietary systems and IP — exit at 5–8× revenue. That's the difference between a $600K exit and a $5–8M exit on the same underlying business.
+      </div>
+
+      <h2><span class="icon">📊</span> The Two Exits</h2>
+
+      <table class="compare-table">
+        <thead><tr><th>Type</th><th>Valuation Basis</th><th>Multiple</th><th>Example (200K profit / 1M revenue)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Traditional Agency</td>
+            <td>EBITDA (profit)</td>
+            <td class="bad">3–5× profit</td>
+            <td class="bad">$600K–$1M exit</td>
+          </tr>
+          <tr>
+            <td>Tech-Enabled Agency</td>
+            <td>Revenue</td>
+            <td class="good">5–8× revenue</td>
+            <td class="good">$5M–$8M exit</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2><span class="icon">🏗️</span> How to Become Tech-Enabled</h2>
+
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Build proprietary AI systems (dashboards, data tools, automation) specific to your niche</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Create intellectual property that clients can't get anywhere else</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Aggregate data across clients in your niche — this data becomes an asset</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Get deeply embedded in clients' operations, not just running their ads</li>
+      </ul>
+
+      <h2><span class="icon">💰</span> Future Revenue Models</h2>
+
+      <div class="action-card">
+        <div class="card-num">→</div>
+        <div class="card-title">Revenue Share Deals</div>
+        <p>Instead of a flat retainer, get paid a percentage of the revenue you generate. Aligns incentives. Much higher upside when you're good.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">→</div>
+        <div class="card-title">Equity Deals</div>
+        <p>Take a stake in clients' businesses. You're not just a service provider — you're a growth partner. Multiple small equity positions across a portfolio can be extremely valuable at exit.</p>
+      </div>
+
+      <div class="action-card highlight">
+        <div class="card-num">→</div>
+        <div class="card-title">Build a Portfolio of Exits</div>
+        <p>When you sell, you're not just selling one company. You've got equity in multiple client businesses plus your own agency's proprietary tech. Multiple simultaneous exits.</p>
+      </div>
+
+      <h2><span class="icon">✅</span> Action Steps</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Track all IP you create — document everything as an asset</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> When approaching strong clients, explore revenue share models</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Think about which clients you'd want equity in — propose it when the relationship is proven</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> Always be building toward proprietary tech — not just client services</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-complete" onclick="completeLesson()">✓ Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- LESSON 11: Future -->
+    <div class="lesson" id="lesson11">
+      <div class="module-tag">🚀 Module 4 · AI Systems</div>
+      <h1 class="lesson-title">THE FUTURE OF <span>AI LEAD GEN</span></h1>
+      <p class="lesson-subtitle">Where the industry is heading — and how to position yourself ahead of it now.</p>
+
+      <div class="big-insight">
+        <span class="label">🔑 The Opportunity</span>
+        You are still early. The majority of agencies are still running campaigns the old way with no AI. You are ahead of 99% of the market right now. The window is open. It won't be forever.
+      </div>
+
+      <h2><span class="icon">🔮</span> What's Coming</h2>
+
+      <div class="action-card">
+        <div class="card-num">🤝</div>
+        <div class="card-title">AI Handles Full Sales Conversations</div>
+        <p>Not just appointment booking — AI will handle complete sales calls, objection handling, pricing, and closing. 24/7 with unlimited capacity. This is 6–18 months away at the current rate of development.</p>
+      </div>
+
+      <div class="action-card">
+        <div class="card-num">🧠</div>
+        <div class="card-title">AI Strategy Bots</div>
+        <p>AI that can analyze a prospect's business, understand their market, and deliver personalized growth strategies — at scale. Custom GPTs are an early version of this, but far more powerful systems are coming.</p>
+      </div>
+
+      <div class="action-card highlight">
+        <div class="card-num">📈</div>
+        <div class="card-title">AEO (Answer Engine Optimisation)</div>
+        <p>Optimising clients to rank on ChatGPT, Claude, and Gemini — not just Google. This is currently at its infancy. The agency that dominates AEO in the next 12 months will be positioned similarly to those who mastered SEO in 2010.</p>
+      </div>
+
+      <h2><span class="icon">📋</span> Your Complete Action Plan</h2>
+
+      <div class="formula-box">
+        <div class="formula-label">The Full Roadmap — Start to Scale</div>
+        <div class="formula-row"><div class="fstep">1</div> Set up Meta Ads Manager and Go High Level</div>
+        <div class="formula-row"><div class="fstep">2</div> Research your first client's niche in the Facebook Ad Library</div>
+        <div class="formula-row"><div class="fstep">3</div> Build the offer, copy, and 3 creatives</div>
+        <div class="formula-row"><div class="fstep">4</div> Launch with a lead form (not a landing page yet)</div>
+        <div class="formula-row"><div class="fstep">5</div> Connect Apointwise AI appointment setter</div>
+        <div class="formula-row"><div class="fstep">6</div> Monitor results, optimise creatives weekly</div>
+        <div class="formula-row"><div class="fstep">7</div> Niche down — pick one industry and dominate it</div>
+        <div class="formula-row"><div class="fstep">8</div> Identify repeating problems → build proprietary systems</div>
+        <div class="formula-row"><div class="fstep">9</div> Explore revenue share and equity deal structures</div>
+        <div class="formula-row"><div class="fstep">10</div> Build toward a tech-enabled agency exit</div>
+      </div>
+
+      <div class="success-box">
+        <span class="slabel">🏁 Final Word</span>
+        Knowledge is worthless without implementation. Every day you don't act is a day a competitor gets ahead. The system is here. The tools are here. The opportunity is now. Take the first step.
+      </div>
+
+      <h2><span class="icon">✅</span> Final Checklist</h2>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have completed all 12 lessons in this course</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have Go High Level and Meta Ads Manager accounts set up</div></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have a niche selected and your first offer identified</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have ad copy written using the 4-part formula</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have 3+ creatives ready to test</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have Apointwise set up and connected to GHL</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> You have taken action — not just consumed content</li>
+      </ul>
+
+      <div class="lesson-nav">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Back</button>
+        <button class="btn btn-complete" onclick="completeLesson(); alert('🎉 Course Complete! Now close this and take action.')">🏆 Complete Course</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  let currentLesson = -1;
+  const totalLessons = 12;
+  const completed = new Set();
+
+  function startCourse() {
+    document.getElementById('introOverlay').classList.add('hidden');
+    goTo(0);
+  }
+
+  function goTo(n) {
+    if (currentLesson >= 0) {
+      document.getElementById('lesson' + currentLesson).classList.remove('active');
+      document.getElementById('nav' + currentLesson).classList.remove('active');
+    }
+    currentLesson = n;
+    document.getElementById('lesson' + n).classList.add('active');
+    document.getElementById('nav' + n).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function nextLesson() {
+    if (currentLesson < totalLessons - 1) goTo(currentLesson + 1);
+  }
+
+  function prevLesson() {
+    if (currentLesson > 0) goTo(currentLesson - 1);
+  }
+
+  function completeLesson() {
+    completed.add(currentLesson);
+    const nav = document.getElementById('nav' + currentLesson);
+    nav.classList.add('completed');
+    const numEl = nav.querySelector('.step-num');
+    if (numEl) numEl.textContent = '✓';
+
+    const pct = Math.round((completed.size / totalLessons) * 100);
+    document.getElementById('headerProgress').style.width = pct + '%';
+    document.getElementById('progressText').textContent = completed.size + ' / ' + totalLessons + ' complete';
+
+    if (currentLesson < totalLessons - 1) nextLesson();
+  }
+
+  function toggleCheck(li) {
+    const box = li.querySelector('.check-box');
+    box.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
